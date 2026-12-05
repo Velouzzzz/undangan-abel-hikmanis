@@ -8,6 +8,7 @@ scrollTo(0,0);
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 const C=window.WEDDING_CONFIG||{},$=id=>document.getElementById(id);
 const set=(id,v)=>{const e=$(id);if(e)e.textContent=v??''};
+const linkify=h=>h.replace(/\[\[([^|\]]+)\|(https:\/\/[^\]\s]+)\]\]/g,'<a class="inline-link" href="$2" target="_blank" rel="noopener">$1</a>');
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const guest=(new URLSearchParams(location.search).get('to')||'').trim().slice(0,80);
 const g=C.couple?.groom||{},b=C.couple?.bride||{},ev=C.event||{},a=ev.akad||{},r=ev.reception||{};
@@ -38,7 +39,7 @@ hide('story',C.sections?.story!==false&&C.story?.enabled!==false);hide('gallery'
 if(C.sections?.wishes===false){$('wishList').hidden=true;document.querySelector('#rsvpForm textarea').hidden=true}
 
 /* kisah, galeri, lightbox */
-$('storyList').innerHTML=(C.story?.moments||[]).map(m=>`<article class="story-item"><img width="72" height="72" loading="lazy" decoding="async" src="${safe(m.illustration)}" alt=""><div>${m.date?`<small>${safe(m.date)}</small>`:''}<h3>${safe(m.title)}</h3><p>${safe(m.text)}</p></div></article>`).join('');
+$('storyList').innerHTML=(C.story?.moments||[]).map(m=>`<article class="story-item"><img width="72" height="72" loading="lazy" decoding="async" src="${safe(m.illustration)}" alt=""><div>${m.date?`<small>${safe(m.date)}</small>`:''}<h3>${safe(m.title)}</h3><p>${linkify(safe(m.text))}</p></div></article>`).join('');
 const gallery=C.gallery||[];let photoIndex=0;
 const FRAME='assets/illustrations/tint/06_frame_floral_green.webp';
 $('galleryGrid').innerHTML=gallery.map((p,i)=>`<button type="button" class="g-item" data-photo="${i}" aria-label="Buka foto ${i+1}"><span class="g-photo"><img loading="lazy" src="${safe(p.src)}" alt="${safe(p.alt)}"${p.pos?` style="object-position:${safe(p.pos)}"`:''}></span><img class="g-frame" width="334" height="343" loading="lazy" decoding="async" src="${FRAME}" alt="">${/placeholder/i.test(p.src||'')?'<span class="g-pill">♡ Ganti foto di sini ♡</span>':''}</button>`).join('');

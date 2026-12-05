@@ -220,3 +220,4 @@ textarea{resize:vertical}form .btn{justify-self:start}.form-status{margin:0;font
 .story-item p,#thankYou,#closingCopy,#giftAddress{white-space:pre-line}
 #thankYou{font-weight:400;line-height:1.5;max-width:340px}
 .quote-source:empty{display:none}
+.inline-link{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
