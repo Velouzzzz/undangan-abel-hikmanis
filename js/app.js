@@ -20,7 +20,7 @@ document.title=C.copy?.title||'Undangan Pernikahan';
 
 /* nama: dua baris besar "Pria / & / Wanita" */
 function setNames(id){const e=$(id);if(!e)return;e.textContent='';const s1=document.createElement('span'),amp=document.createElement('i'),s2=document.createElement('span');s1.textContent=gName;amp.textContent='&';s2.textContent=bName;e.append(s1,amp,s2);e.setAttribute('aria-label',names)}
-['coverNames','heroNames'].forEach(setNames);set('loaderNames',C.copy?.hashtag||names);set('closingNames',names);
+['coverNames','heroNames'].forEach(setNames);set('loaderNames',C.copy?.hashtag||names);set('closingNames',C.copy?.signature||names);
 
 /* teks */
 set('guestName',guest||'Nama Tamu');set('heroDate',ev.dateLabel||'[TANGGAL ACARA]');set('openingCopy',C.copy?.opening);
@@ -38,7 +38,7 @@ hide('story',C.sections?.story!==false&&C.story?.enabled!==false);hide('gallery'
 if(C.sections?.wishes===false){$('wishList').hidden=true;document.querySelector('#rsvpForm textarea').hidden=true}
 
 /* kisah, galeri, lightbox */
-$('storyList').innerHTML=(C.story?.moments||[]).map(m=>`<article class="story-item"><img width="72" height="72" loading="lazy" decoding="async" src="${safe(m.illustration)}" alt=""><div><small>${safe(m.date)}</small><h3>${safe(m.title)}</h3><p>${safe(m.text)}</p></div></article>`).join('');
+$('storyList').innerHTML=(C.story?.moments||[]).map(m=>`<article class="story-item"><img width="72" height="72" loading="lazy" decoding="async" src="${safe(m.illustration)}" alt=""><div>${m.date?`<small>${safe(m.date)}</small>`:''}<h3>${safe(m.title)}</h3><p>${safe(m.text)}</p></div></article>`).join('');
 const gallery=C.gallery||[];let photoIndex=0;
 const FRAME='assets/illustrations/tint/06_frame_floral_green.webp';
 $('galleryGrid').innerHTML=gallery.map((p,i)=>`<button type="button" class="g-item" data-photo="${i}" aria-label="Buka foto ${i+1}"><span class="g-photo"><img loading="lazy" src="${safe(p.src)}" alt="${safe(p.alt)}"${p.pos?` style="object-position:${safe(p.pos)}"`:''}></span><img class="g-frame" width="334" height="343" loading="lazy" decoding="async" src="${FRAME}" alt="">${/placeholder/i.test(p.src||'')?'<span class="g-pill">♡ Ganti foto di sini ♡</span>':''}</button>`).join('');

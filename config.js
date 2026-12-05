@@ -20,28 +20,29 @@ window.WEDDING_CONFIG = {
   event: {
     dateLabel: "Minggu, 3 Januari 2027",
     dateISO: "2027-01-03T08:00:00+07:00",
-    akad: { dateLabel: "Minggu, 3 Januari 2027", time: "[JAM AKAD]", startISO: "2027-01-03T08:00:00+07:00", endISO: "2027-01-03T10:00:00+07:00", venue: "[NAMA TEMPAT AKAD]", address: "[ALAMAT LENGKAP]" },
-    reception: { dateLabel: "Minggu, 3 Januari 2027", time: "[JAM RESEPSI]", startISO: "2027-01-03T11:00:00+07:00", endISO: "2027-01-03T14:00:00+07:00", venue: "[NAMA TEMPAT RESEPSI]", address: "[ALAMAT LENGKAP]" },
-    locationName: "[NAMA LOKASI ACARA]",
-    mapsUrl: "https://maps.google.com/?q=Indonesia",
-    mapsEmbedUrl: "https://www.google.com/maps?q=Indonesia&output=embed"
+    akad: { dateLabel: "Minggu, 3 Januari 2027", time: "[JAM AKAD]", startISO: "2027-01-03T08:00:00+07:00", endISO: "2027-01-03T10:00:00+07:00", venue: "Rumah Bapak Suprian", address: "Jalan Sultan Muhammad Mansyur Lr. Sungai Itam No. 1266 RT. 015 RW. 005 Kel. Bukit Lama Kec. Ilir Barat I Kota Palembang" },
+    reception: { dateLabel: "Minggu, 3 Januari 2027", time: "[JAM RESEPSI]", startISO: "2027-01-03T11:00:00+07:00", endISO: "2027-01-03T14:00:00+07:00", venue: "Rumah Bapak Suprian", address: "Jalan Sultan Muhammad Mansyur Lr. Sungai Itam No. 1266 RT. 015 RW. 005 Kel. Bukit Lama Kec. Ilir Barat I Kota Palembang" },
+    locationName: "Kalawashnclean",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Kalawashnclean",
+    mapsEmbedUrl: "https://www.google.com/maps?q=Kalawashnclean&output=embed"
   },
   copy: {
     title: "Undangan Pernikahan Abel Tan & Hikmanis",
     hashtag: "#ABELongToHikmanis",
     description: "Dengan penuh kebahagiaan, kami mengundang Anda untuk hadir di hari istimewa kami.",
-    opening: "Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa, kami bermaksud menyelenggarakan pernikahan putra-putri kami.",
-    quote: "Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu.",
-    quoteSource: "QS. Ar-Rum: 21",
-    closing: "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir dan memberikan doa restu.",
-    thankYou: "Terima kasih atas doa, cinta, dan kehadiran Anda."
+    opening: "Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa, kami bermaksud menyelenggarakan pernikahan kami.",
+    quote: "Seperti halnya sebuah Bahtera, ia pasti memiliki tujuan dan tempat untuk berlabuh",
+    quoteSource: "",
+    closing: "Jika undangan digital ini tiba di layar ponselmu, terima kasih telah meluangkan waktu untuk membacanya, dan untuk semua pertanyaan perihal “Kapan? Kapan? dan Kapan?” semoga ini menjadi jawabannya.",
+    thankYou: "Sekali lagi, terima kasih untuk semua doa-doa baik yang menyertai dalam perjalanan ini.\nSemoga segala hal baik selalu mengiringi kita.\n\nSalam terhangat yang selalu berbahagia,",
+    signature: "Hikmanis Suprian & Abel Tan"
   },
   story: {
     enabled: true,
     moments: [
-      { date: "[BULAN TAHUN]", title: "[PERTAMA BERTEMU]", text: "[CERITAKAN MOMEN PERTAMA]", illustration: "assets/illustrations/tint/03_cincin_pernikahan_green.webp" },
-      { date: "[BULAN TAHUN]", title: "[MULAI BERSAMA]", text: "[CERITAKAN PERJALANAN]", illustration: "assets/illustrations/tint/11_ranting_daun_maroon.webp" },
-      { date: "[BULAN TAHUN]", title: "[LAMARAN]", text: "[CERITAKAN MOMEN LAMARAN]", illustration: "assets/illustrations/tint/12_maple_leaf_maroon.svg" }
+      { date: "", title: "Awal", text: "Jika semuanya diceritakan mungkin akan terlalu panjang. Semoga kamu berkenan membacanya.\n\nAwal cerita ini bermula di suatu tempat di pinggiran kota yang memiliki ceritanya tersendiri untuk kami berdua. Kami dipertemukan di satu Sekolah Menengah Atas yang sama. Bukan hanya itu, kami berdua juga ada dalam satu kelas yang sama. Seperti halnya awal pertemuan, selalu diawali dengan saling melihat satu sama lain dan saling melempar senyum, namun segan untuk bertegur sapa.", illustration: "assets/illustrations/tint/14_awal_senyum.webp" },
+      { date: "", title: "20", text: "20 adalah angka di mana kami berdua merayakan hal-hal kecil di dalam hidup. Merayakan sedikit demi sedikit kehidupan di sela-sela kemungkinan. Entah 20 keberapa sudah kami lewati, namun yang selalu ada di ingatan kala itu, 20 adalah angka kami memulai menuliskan cerita dalam perjalanan ini.\n\nBukan hanya itu, lagu Jangan Cintai Aku Adanya milik Tulus juga jadi salah satu lagu yang selalu terputar saat 20 itu tiba, walaupun kami berdua juga memiliki lagu andalan kami masing-masing. Sebab, kami tidak terlalu paham dengan Teh Hijau.", illustration: "assets/illustrations/tint/15_angka_20.webp" },
+      { date: "", title: "Kapital yang Menemui Titik", text: "Setiap awal kalimat selalu diawali dengan huruf kapital yang menemui titik, untuk tempat berhenti. Begitu juga dengan perjalanan ini. Kami tidak membayangkan bagaimana kami bisa sampai pada titik ini, semua berjalan selaras dengan semestinya.\n\nMungkin ada beberapa hal dalam hidup yang kadang tidak sesuai, namun bagi kami itulah yang membuat kami berdua menjadi sesuai, sebab ketidaksempurnaan itulah yang menyempurnakan. Pada hari yang sudah ditentukan, kami memutuskan akan mengucap janji kepada-Nya untuk menjadi sepasang yang senantiasa dipenuhi rasa cinta, rasa kasih, rasa sayang, berkah, dan ridho-Nya.", illustration: "assets/illustrations/tint/16_kapital_titik.webp" }
     ]
   },
   gallery: [
@@ -52,9 +53,10 @@ window.WEDDING_CONFIG = {
   gifts: {
     enabled: true,
     accounts: [
-      { bank: "[NAMA BANK]", number: "[NOMOR REKENING]", holder: "[NAMA PEMILIK]" }
+      { bank: "Bank Mandiri", number: "1130012310078", holder: "Hikmanis Suprian" },
+      { bank: "Bank BRI", number: "220501008112506", holder: "M Abel Tan Togar Islami" }
     ],
-    shippingAddress: "[ALAMAT PENGIRIMAN HADIAH]"
+    shippingAddress: "Alamat pengiriman hadiah: Jalan Sultan Muhammad Mansyur Lr. Sungai Itam No. 1266 RT. 015 RW. 005 Kel. Bukit Lama Kec. Ilir Barat I Kota Palembang"
   },
   music: { enabled: true, url: "assets/music/musik-undangan.mp3" },
   backend: {
