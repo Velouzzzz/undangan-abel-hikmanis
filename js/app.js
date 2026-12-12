@@ -2,6 +2,11 @@
 /* refresh: selalu mulai dari sampul (browser tidak boleh me-restore posisi scroll lama) */
 if('scrollRestoration'in history)history.scrollRestoration='manual';
 scrollTo(0,0);
+/* kunci tinggi layar: Chrome iPhone mengubah tinggi viewport tiap bar muncul/hilang saat scroll, sehingga section ikut berubah ukuran & bergeser */
+(()=>{const r=document.documentElement;let h=innerHeight,w=innerWidth;const apply=()=>r.style.setProperty('--sv',(h/100)+'px');apply();
+  addEventListener('resize',()=>{const f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;
+    if(innerWidth!==w){w=innerWidth;h=innerHeight}else if(innerHeight<h)h=innerHeight;apply()},{passive:true});
+  addEventListener('orientationchange',()=>setTimeout(()=>{w=innerWidth;h=innerHeight;apply()},250))})();
 /* tanpa zoom: iOS Safari mengabaikan user-scalable=no, jadi gesture pinch dicegat di sini.
    Double-tap zoom dicegah lewat CSS touch-action:manipulation. Scroll 1 jari, tap, dan keyboard tidak terpengaruh. */
 ['gesturestart','gesturechange','gestureend'].forEach(k=>document.addEventListener(k,e=>e.preventDefault()));
@@ -106,7 +111,7 @@ let wishes=[],wishPage=0,counts={hadir:0,tidak:0,ragu:0};
 function renderCounts(){const v=[counts.hadir,counts.tidak,counts.ragu];$('counts').querySelectorAll('b').forEach((el,i)=>el.textContent=v[i]||0)}
 function renderWishes(){const vis=wishes.slice(0,(wishPage+1)*pageSize);$('wishList').innerHTML=vis.map(x=>`<article class="wish-card"><b>${safe(x.name)}</b>${x.status?`<em>${safe(x.status)}</em>`:''}<p>${safe(x.message)}</p></article>`).join('');$('moreWishes').hidden=vis.length>=wishes.length}
 async function loadWishes(){if(!endpoint||document.hidden)return;try{const u=new URL(endpoint);u.searchParams.set('action','wishes');const res=await fetch(u,{credentials:'omit'});if(!res.ok)throw Error();const d=await res.json();
-  if(Array.isArray(d.wishes)){wishes=d.wishes;renderWishes()}if(d.counts){counts=d.counts;renderCounts()}}catch(e){/* data yang sudah tampil tetap dipertahankan */}}
+  if(Array.isArray(d.wishes)&&JSON.stringify(d.wishes)!==JSON.stringify(wishes)){wishes=d.wishes;renderWishes()}if(d.counts){counts=d.counts;renderCounts()}}catch(e){/* data yang sudah tampil tetap dipertahankan */}}
 rsvpForm.addEventListener('submit',async e=>{e.preventDefault();if(sending)return;
   const f=new FormData(rsvpForm),name=String(f.get('name')||'').trim().replace(/\s+/g,' ').slice(0,80),message=String(f.get('message')||'').trim().slice(0,500),status=String(f.get('status')||''),
     hadir=status==='Hadir',guests=status==='Tidak hadir'?0:Math.max(1,Math.min(10,Number(f.get('guests'))||1));
@@ -166,21 +171,18 @@ function glide(y){const h=document.documentElement,from=scrollY,dist=y-from,redu
 document.querySelectorAll('#bottomNav a').forEach(l=>l.addEventListener('click',e=>{const s=$(l.getAttribute('href').slice(1));if(!s)return;e.preventDefault();glide(s.getBoundingClientRect().top+scrollY)}));
 /* scroll mouse/trackpad dibuat sedikit lambat & halus (SPEED: makin kecil makin lambat; EASE: makin kecil makin lembut) */
 if(matchMedia('(pointer: fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const SPEED=.55,EASE=.075;let target=0,cur=0,run=0,idle=0;const root=document.documentElement,max=()=>root.scrollHeight-innerHeight;
+  const SPEED=.55,EASE=.12;let target=0,cur=0,run=0,idle=0,mine=-1;const root=document.documentElement,max=()=>root.scrollHeight-innerHeight;
   const inner=el=>{for(;el&&el!==document.body;el=el.parentElement){const s=getComputedStyle(el);if(/(auto|scroll)/.test(s.overflowY)&&el.scrollHeight>el.clientHeight)return true}return false};
-  const loop=()=>{cur+=(target-cur)*EASE;if(Math.abs(target-cur)<.5){cur=target;scrollTo(0,cur);run=0;return}scrollTo(0,cur);run=requestAnimationFrame(loop)};
+  const stopLoop=()=>{cancelAnimationFrame(run);run=0};
+  const loop=()=>{cur+=(target-cur)*EASE;if(Math.abs(target-cur)<.5){cur=target;mine=cur;scrollTo(0,cur);run=0;return}mine=cur;scrollTo(0,cur);run=requestAnimationFrame(loop)};
   addEventListener('wheel',e=>{if(e.ctrlKey||document.body.classList.contains('locked')||!$('lightbox').hidden||inner(e.target))return;
+    /* trackpad/Magic Mouse (delta kecil & halus) dibiarkan native supaya momentum Mac tidak bentrok */
+    if(e.deltaMode===0&&Math.abs(e.deltaY)<40){stopLoop();return}
     e.preventDefault();cancelAnimationFrame(anim);if(!run){cur=target=scrollY}
-    root.style.scrollSnapType='none';root.style.scrollBehavior='auto';clearTimeout(idle);idle=setTimeout(()=>{root.style.scrollSnapType='';root.style.scrollBehavior=''},400);
     const d=e.deltaMode===1?e.deltaY*32:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;
     target=Math.max(0,Math.min(max(),target+d*SPEED));if(!run)run=requestAnimationFrame(loop)},{passive:false});
-  addEventListener('scroll',()=>{if(!run)cur=target=scrollY},{passive:true});
-}
-/* gerakan mengikuti scroll: ilustrasi & bingkai bergeser pelan (parallax), ilustrasi sedikit miring */
-if(matchMedia('(pointer: fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.body.classList.contains('low-power')){
-  const par=[...document.querySelectorAll('.main-content .art,.main-content .frame')];let tk=false;
-  const frame=()=>{tk=false;const vh=innerHeight;par.forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom<-120||r.top>vh+120)return;const d=(r.top+r.height/2-vh/2)/vh;el.style.top=(d*-30).toFixed(1)+'px';if(el.classList.contains('art'))el.style.rotate=(d*5).toFixed(2)+'deg'})};
-  addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(frame)}},{passive:true});addEventListener('resize',frame);
+  /* scroll dari sumber lain (scrollbar, keyboard, tombol dock) -> hentikan animasi mouse agar tidak menarik balik */
+  addEventListener('scroll',()=>{if(Math.abs(scrollY-mine)>2){stopLoop();cur=target=scrollY}},{passive:true});
 }
 let petalLayer=null;const layer=()=>petalLayer||(petalLayer=Object.assign(document.createElement('div'),{className:'petal-layer','aria-hidden':'true'}),document.body.append(petalLayer),petalLayer);
 if(C.effects?.petals&&!document.body.classList.contains('low-power')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let n=0;const t=setInterval(()=>{if(n++>16){clearInterval(t);return}if(document.hidden)return;const p=document.createElement('span');p.className='petal';p.textContent='✿';p.style.left=Math.random()*94+'%';p.style.animationDuration=(6+Math.random()*5)+'s';layer().append(p);setTimeout(()=>p.remove(),12000)},850)}
