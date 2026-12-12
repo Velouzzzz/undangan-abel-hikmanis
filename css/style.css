@@ -7,7 +7,7 @@
 :root{--ink:#6B1E27;--green:#2F4A38;--orange:#E8892B;--paper:#E5E6D6;--paper2:#DCDECB;--text:#4A3A38;--muted:#666b5a;
 --brush:'Caveat Brush','Brush Script MT',cursive;--head:'Yellowtail','Brush Script MT',cursive;--body:'Patrick Hand','Comic Sans MS',sans-serif;--serif:'Playfair Display',Georgia,serif}
 *{box-sizing:border-box}[hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-snap-type:y proximity;background:#d3d5c3;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html{overscroll-behavior-y:none;background:#d3d5c3;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--paper);color:var(--text);font:18px/1.45 var(--body);-webkit-text-size-adjust:100%;
 background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E")}
 body.locked{overflow:hidden;height:100vh;height:100svh}
@@ -24,7 +24,7 @@ img{max-width:100%;height:auto}
 /* layout */
 .cover,.main-content{max-width:480px;margin:0 auto}
 .main-content{background:var(--paper);overflow:hidden}
-.section{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:64px 26px 104px;scroll-snap-align:start}
+.section{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:64px 26px 104px}
 .art{display:block;margin:0 auto;object-fit:contain;position:relative}
 /* typography */
 .of{font:26px/1 var(--head);color:var(--green);margin:0 0 -4px}
@@ -85,7 +85,7 @@ textarea{resize:vertical}form .btn{justify-self:start}.form-status{margin:0;font
 /* gallery */
 .closing{min-height:80vh;min-height:80svh}.credit{font:22px var(--head);color:var(--green);margin:0}
 /* dock + fab */
-.dock{position:fixed;z-index:20;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92%,440px);display:flex;justify-content:space-around;background:var(--green);border-radius:12px;padding:8px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.dock{position:fixed;z-index:20;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translate3d(-50%,0,0);will-change:transform;width:min(92%,440px);display:flex;justify-content:space-around;background:var(--green);border-radius:12px;padding:8px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .dock a{color:#e9e7d5;width:48px;height:44px;display:grid;place-items:center;border-radius:8px;transition:background .2s}.dock a.active{background:rgba(255,255,255,.18);color:#fff}.dock svg{width:22px;height:22px}
 .fab{position:fixed;z-index:19;right:max(14px,calc(50% - 226px));width:44px;height:44px;border-radius:50%;border:1.5px solid var(--green);background:var(--paper);color:var(--green);font-size:19px;cursor:pointer;padding:0;line-height:1}
 .music-toggle{bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -221,3 +221,15 @@ textarea{resize:vertical}form .btn{justify-self:start}.form-status{margin:0;font
 #thankYou{font-weight:400;line-height:1.5;max-width:340px}
 .quote-source:empty{display:none}
 .inline-link{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+
+/* === Scroll halus di HP: tanpa snap, tanpa smooth-scroll native, tanpa parallax di layar sentuh === */
+html{scroll-snap-type:none;scroll-behavior:auto}
+.section{scroll-snap-align:none;contain:layout style}
+@media(pointer:coarse){.main-content .art,.main-content .frame{top:auto!important;rotate:none!important}}
+
+/* === Mempelai (ilustrasi, background transparan) === */
+.avatar{display:block;width:auto;height:auto;max-width:min(62%,230px);max-height:34svh;margin:0 auto;transform-origin:50% 100%;animation:avFloat 5s ease-in-out infinite;-webkit-user-drag:none;user-select:none;pointer-events:none}
+.avatar.groom{animation-delay:-2.2s}
+@keyframes avFloat{0%,100%{transform:translateY(0) rotate(-.6deg) scale(1)}50%{transform:translateY(-7px) rotate(.6deg) scale(1.015)}}
+.section:not(.vis) .avatar{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.avatar{animation:none!important}}
