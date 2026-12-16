@@ -20,8 +20,8 @@ window.WEDDING_CONFIG = {
   event: {
     dateLabel: "Minggu, 3 Januari 2027",
     dateISO: "2027-01-03T08:00:00+07:00",
-    akad: { dateLabel: "Minggu, 3 Januari 2027", time: "Pukul 08.00 WIB", startISO: "2027-01-03T08:00:00+07:00", endISO: "2027-01-03T09:30:00+07:00", venue: "Rumah Bapak Suprian", address: "Jalan Sultan Muhammad Mansyur Lr. Sungai Itam No. 1266 RT. 015 RW. 005 Kel. Bukit Lama Kec. Ilir Barat I Kota Palembang" },
-    reception: { dateLabel: "Minggu, 3 Januari 2027", time: "Pukul 10.00 WIB", startISO: "2027-01-03T10:00:00+07:00", endISO: "2027-01-03T13:00:00+07:00", venue: "Rumah Bapak Suprian", address: "Jalan Sultan Muhammad Mansyur Lr. Sungai Itam No. 1266 RT. 015 RW. 005 Kel. Bukit Lama Kec. Ilir Barat I Kota Palembang" },
+    akad: { dateLabel: "Minggu, 3 Januari 2027", time: "Pukul 08.00 WIB", startISO: "2027-01-03T08:00:00+07:00", endISO: "2027-01-03T09:30:00+07:00", venue: "Rumah Bapak Suprian (Acek)", address: "Jalan Sultan Muhammad Mansyur Lr. Sungai Itam No. 1266 RT. 015 RW. 005 Kel. Bukit Lama Kec. Ilir Barat I Kota Palembang" },
+    reception: { dateLabel: "Minggu, 3 Januari 2027", time: "Pukul 10.00 WIB", startISO: "2027-01-03T10:00:00+07:00", endISO: "2027-01-03T13:00:00+07:00", venue: "Rumah Bapak Suprian (Acek)", address: "Jalan Sultan Muhammad Mansyur Lr. Sungai Itam No. 1266 RT. 015 RW. 005 Kel. Bukit Lama Kec. Ilir Barat I Kota Palembang" },
     locationName: "Kalawashnclean",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Kalawashnclean",
     mapsEmbedUrl: "https://www.google.com/maps?q=Kalawashnclean&output=embed"
